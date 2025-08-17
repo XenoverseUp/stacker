@@ -14,11 +14,11 @@ export const Route = createFileRoute("/")({
 function App() {
   return (
     <EditorConfigProvider>
-      <div className="w-screen h-screen grid grid-cols-1 grid-rows-[48px_1fr_24px]">
+      <div className="w-screen h-screen max-w-screen relative grid grid-cols-1 grid-rows-[48px_1fr_24px] overflow-hidden">
         <EditorHeader className="border-b" />
 
         <Editor />
-        <EditorSidebar className="absolute right-4 top-16 bottom-10 w-72 border rounded-lg" />
+        <EditorSidebar className="absolute right-0 top-12 bottom-6 w-80" />
         <EditorFooter className="col-span-full border-t" />
       </div>
     </EditorConfigProvider>

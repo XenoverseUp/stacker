@@ -12,6 +12,7 @@ export default function ProjectTitle({ title, onChange }: Props) {
   const handleBlur = () => {
     setEditing(false);
     onChange?.(value.trim() || "New Stack");
+    setValue(value.trim() || "New Stack");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLHeadingElement>) => {
@@ -23,7 +24,9 @@ export default function ProjectTitle({ title, onChange }: Props) {
 
   return (
     <div className="flex items-center gap-1 text-sm">
-      <h2 className="text-muted-foreground">Projects /</h2>
+      <h2 className="text-muted-foreground flex items-center gap-1">
+        Projects /
+      </h2>
       {editing ? (
         <input
           autoFocus

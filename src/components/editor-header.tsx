@@ -3,6 +3,8 @@ import type { ClassValue } from "clsx";
 import Logo from "./ui/logo";
 import { useEditorConfig } from "@/context/editor-config";
 import ProjectTitle from "./ui/project-title";
+import { Button } from "./ui/button";
+import { PlayIcon } from "lucide-react";
 
 interface Props {
   className?: ClassValue;
@@ -20,7 +22,12 @@ export default function EditorHeader({ className }: Props) {
         onChange={config.title.setValue}
       />
 
-      <div className="h-8 w-16 bg-accent rounded"></div>
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="filled">
+          <PlayIcon className="size-4 fill-white" />
+          Export
+        </Button>
+      </div>
     </header>
   );
 }
