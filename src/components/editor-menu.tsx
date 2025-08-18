@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/menubar";
 import {
   FileImageIcon,
+  FilePenIcon,
   FolderInputIcon,
   FolderOpenIcon,
   GlobeIcon,
@@ -24,15 +25,21 @@ import {
   SplineIcon,
   ZoomInIcon,
   ZoomOutIcon,
+  BrushCleaningIcon,
+  Undo2Icon,
+  Redo2Icon,
 } from "lucide-react";
-import { DiscordIcon, GithubIcon, StackerIcon, XIcon } from "./ui/icons";
-import { triggerCustomEvent } from "@/hooks/useCustomEvent";
+import { DiscordIcon, GithubIcon, XIcon } from "./ui/icons";
+import { triggerEvent } from "@/hooks/useCustomEvent";
+import useCanvas from "@/hooks/useCanvas";
 
 interface Props {
   className?: ClassValue;
 }
 
 export default function EditorMenu({ className }: Props) {
+  const canvas = useCanvas();
+
   return (
     <div className={cn(className, "z-10")}>
       <Menubar>
@@ -90,11 +97,23 @@ export default function EditorMenu({ className }: Props) {
         <MenubarMenu>
           <MenubarTrigger>Edit</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem>Rename</MenubarItem>
-            <MenubarItem>Clear All</MenubarItem>
+            <MenubarLabel>Document</MenubarLabel>
+            <MenubarItem onClick={() => triggerEvent("rename-document")}>
+              <FilePenIcon /> Rename
+            </MenubarItem>
+            <MenubarItem onClick={() => triggerEvent("clear-document")}>
+              <BrushCleaningIcon />
+              Clear All
+            </MenubarItem>
             <MenubarSeparator />
-            <MenubarItem>Undo</MenubarItem>
-            <MenubarItem>Redo</MenubarItem>
+            <MenubarItem onClick={() => triggerEvent("undo")}>
+              <Undo2Icon />
+              Undo
+            </MenubarItem>
+            <MenubarItem onClick={() => triggerEvent("redo")}>
+              <Redo2Icon />
+              Redo
+            </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
 
@@ -103,22 +122,20 @@ export default function EditorMenu({ className }: Props) {
         <MenubarMenu>
           <MenubarTrigger>View</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem>
+            <MenubarItem onClick={canvas.zoomIn}>
               <ZoomInIcon />
               Zoom In
             </MenubarItem>
-            <MenubarItem>
+            <MenubarItem onClick={canvas.zoomOut}>
               <ZoomOutIcon />
               Zoom Out
             </MenubarItem>
-            <MenubarItem>
+            <MenubarItem onClick={canvas.fitView}>
               <ScanEye />
               Fit View
             </MenubarItem>
             <MenubarSeparator />
-            <MenubarItem
-              onClick={() => triggerCustomEvent("toggle-sidebar", undefined)}
-            >
+            <MenubarItem onClick={() => triggerEvent("toggle-sidebar")}>
               Toggle Right Panel <MenubarShortcut>⌘B</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>

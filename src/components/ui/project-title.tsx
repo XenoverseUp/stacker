@@ -1,3 +1,4 @@
+import { useEventListener } from "@/hooks/useCustomEvent";
 import { useState } from "react";
 
 interface Props {
@@ -22,6 +23,8 @@ export default function ProjectTitle({ title, onChange }: Props) {
     }
   };
 
+  useEventListener("rename-document", () => setEditing(true));
+
   return (
     <div className="flex items-center gap-1 text-sm">
       <h2 className="text-muted-foreground flex items-center gap-1">
@@ -30,7 +33,7 @@ export default function ProjectTitle({ title, onChange }: Props) {
       {editing ? (
         <input
           autoFocus
-          className="font-medium outline-none field-sizing-content text-indigo-600 animate-pulse px-1"
+          className="font-medium outline-none field-sizing-content text-indigo-600 px-1"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onBlur={handleBlur}

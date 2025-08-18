@@ -1,4 +1,5 @@
 import { useEditorConfig } from "@/context/editor-config";
+import useCanvas from "@/hooks/useCanvas";
 import { useEventListener } from "@/hooks/useCustomEvent";
 import { cn, map } from "@/lib/utils";
 import { useReactFlow, useViewport } from "@xyflow/react";
@@ -68,8 +69,7 @@ export default function EditorSidebar({ className }: Props) {
 
 function Toolbar() {
   const config = useEditorConfig();
-  const flow = useReactFlow();
-  const { zoom } = useViewport();
+  const { fitView, zoom, zoomIn, zoomOut } = useCanvas();
 
   const toggleSidebar = useCallback(() => {
     config.sidebarOpen.setValue((val) => !val);
@@ -82,7 +82,7 @@ function Toolbar() {
       {/* Zoom Handles */}
       <div className="rounded-lg flex-col flex overflow-hidden shadow-lg border">
         <button
-          onClick={() => flow.zoomIn({ duration: 200, interpolate: "linear" })}
+          onClick={zoomIn}
           className="p-2 bg-white hover:bg-neutral-50 text-indigo-500 group active:bg-neutral-100 transition-all"
         >
           <PlusIcon className="size-4 group-active:active:scale-95 transition-transform" />
@@ -93,7 +93,7 @@ function Toolbar() {
         </p>
 
         <button
-          onClick={() => flow.zoomOut({ duration: 200, interpolate: "linear" })}
+          onClick={zoomOut}
           className="p-2 bg-white group hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 transition-all"
         >
           <MinusIcon className="size-4 group-active:active:scale-95 transition-transform" />
@@ -102,16 +102,7 @@ function Toolbar() {
 
       {/* Fit View */}
       <button
-        onClick={() =>
-          flow.fitView({
-            duration: 200,
-            interpolate: "smooth",
-
-            padding: {
-              right: config.sidebarOpen.value ? 320 : 0,
-            },
-          })
-        }
+        onClick={fitView}
         className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
       >
         <ScanEyeIcon className="size-4" />

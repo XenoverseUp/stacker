@@ -49,7 +49,7 @@ export default function Editor({ className }: Props) {
 
   return (
     <div className={cn(className, "relative")}>
-      <EditorMenu className="absolute top-4 left-4" />
+      <EditorMenu className="absolute top-2 left-4" />
 
       <EditorBanner className="absolute bottom-16 left-16" />
 
