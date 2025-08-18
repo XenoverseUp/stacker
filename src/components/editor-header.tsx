@@ -2,9 +2,10 @@ import { cn } from "@/lib/utils";
 import type { ClassValue } from "clsx";
 import Logo from "./ui/logo";
 import { useEditorConfig } from "@/context/editor-config";
-import ProjectTitle from "./ui/project-title";
 import { Button } from "./ui/button";
-import { PlayIcon } from "lucide-react";
+import { PlayIcon, ZapIcon } from "lucide-react";
+import ProjectTitle from "./ui/project-title";
+import { Badge } from "./ui/badge";
 
 interface Props {
   className?: ClassValue;
@@ -15,7 +16,17 @@ export default function EditorHeader({ className }: Props) {
 
   return (
     <header className={cn(className, "flex items-center px-5 justify-between")}>
-      <Logo />
+      <div className="flex items-center gap-2">
+        <Logo />
+        <Badge variant="secondary">
+          <ZapIcon
+            className="-ms-0.5 opacity-60"
+            size={12}
+            aria-hidden="true"
+          />
+          Beta
+        </Badge>
+      </div>
 
       <ProjectTitle
         title={config.title.value}
@@ -23,7 +34,7 @@ export default function EditorHeader({ className }: Props) {
       />
 
       <div className="flex items-center gap-2">
-        <Button size="sm" variant="filled">
+        <Button size="sm" variant="plain">
           <PlayIcon className="size-4 fill-white" />
           Export
         </Button>

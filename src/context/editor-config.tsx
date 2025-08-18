@@ -5,8 +5,9 @@ import {
   type ReactNode,
   type Dispatch,
   type SetStateAction,
-  useEffect,
 } from "react";
+
+import { useLocalStorage } from "@uidotdev/usehooks";
 
 const defaults = {
   title: "New Stack",
@@ -29,7 +30,8 @@ export function EditorConfigProvider({
   ...passedDefaults
 }: { children: ReactNode } & Partial<Defaults>) {
   const [title, setTitle] = useState(passedDefaults.title ?? defaults.title);
-  const [sidebarOpen, setSidebarOpen] = useState(
+  const [sidebarOpen, setSidebarOpen] = useLocalStorage(
+    "stacker-sidebar",
     passedDefaults.sidebarOpen ?? defaults.sidebarOpen,
   );
 
