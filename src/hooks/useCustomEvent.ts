@@ -4,6 +4,9 @@ export interface CustomEvents {
   "toggle-sidebar": undefined;
   "rename-document": undefined;
   "clear-document": undefined;
+  "zoom-in": undefined;
+  "zoom-out": undefined;
+  "fit-view": undefined;
   undo: undefined;
   redo: undefined;
 }

@@ -1,8 +1,9 @@
 import { useEditorConfig } from "@/context/editor-config";
-import useCanvas from "@/hooks/useCanvas";
-import { useEventListener } from "@/hooks/useCustomEvent";
+
+import { triggerEvent } from "@/hooks/useCustomEvent";
 import { cn, map } from "@/lib/utils";
-import { useReactFlow, useViewport } from "@xyflow/react";
+import { useViewport } from "@xyflow/react";
+
 import type { ClassValue } from "clsx";
 import {
   BlocksIcon,
@@ -13,7 +14,7 @@ import {
   ScanEyeIcon,
 } from "lucide-react";
 import { motion, type Transition, type Variants } from "motion/react";
-import { useCallback } from "react";
+
 import { useHotkeys } from "react-hotkeys-hook";
 
 interface Props {
@@ -69,20 +70,14 @@ export default function EditorSidebar({ className }: Props) {
 
 function Toolbar() {
   const config = useEditorConfig();
-  const { fitView, zoom, zoomIn, zoomOut } = useCanvas();
-
-  const toggleSidebar = useCallback(() => {
-    config.sidebarOpen.setValue((val) => !val);
-  }, [config]);
-
-  useEventListener("toggle-sidebar", toggleSidebar);
+  const { zoom } = useViewport();
 
   return (
     <div className="flex flex-col gap-2 absolute right-full pr-3 bottom-3">
       {/* Zoom Handles */}
       <div className="rounded-lg flex-col flex overflow-hidden shadow-lg border">
         <button
-          onClick={zoomIn}
+          onClick={() => triggerEvent("zoom-in")}
           className="p-2 bg-white hover:bg-neutral-50 text-indigo-500 group active:bg-neutral-100 transition-all"
         >
           <PlusIcon className="size-4 group-active:active:scale-95 transition-transform" />
@@ -93,7 +88,7 @@ function Toolbar() {
         </p>
 
         <button
-          onClick={zoomOut}
+          onClick={() => triggerEvent("zoom-out")}
           className="p-2 bg-white group hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 transition-all"
         >
           <MinusIcon className="size-4 group-active:active:scale-95 transition-transform" />
@@ -102,7 +97,7 @@ function Toolbar() {
 
       {/* Fit View */}
       <button
-        onClick={fitView}
+        onClick={() => triggerEvent("fit-view")}
         className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
       >
         <ScanEyeIcon className="size-4" />
@@ -110,7 +105,7 @@ function Toolbar() {
 
       {/* Sidebar Toggle */}
       <button
-        onClick={toggleSidebar}
+        onClick={() => triggerEvent("toggle-sidebar")}
         className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
       >
         {config.sidebarOpen.value ? (

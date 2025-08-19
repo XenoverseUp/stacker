@@ -31,15 +31,12 @@ import {
 } from "lucide-react";
 import { DiscordIcon, GithubIcon, XIcon } from "./ui/icons";
 import { triggerEvent } from "@/hooks/useCustomEvent";
-import useCanvas from "@/hooks/useCanvas";
 
 interface Props {
   className?: ClassValue;
 }
 
 export default function EditorMenu({ className }: Props) {
-  const canvas = useCanvas();
-
   return (
     <div className={cn(className, "z-10")}>
       <Menubar>
@@ -122,15 +119,15 @@ export default function EditorMenu({ className }: Props) {
         <MenubarMenu>
           <MenubarTrigger>View</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem onClick={canvas.zoomIn}>
+            <MenubarItem onClick={() => triggerEvent("zoom-in")}>
               <ZoomInIcon />
               Zoom In
             </MenubarItem>
-            <MenubarItem onClick={canvas.zoomOut}>
+            <MenubarItem onClick={() => triggerEvent("zoom-out")}>
               <ZoomOutIcon />
               Zoom Out
             </MenubarItem>
-            <MenubarItem onClick={canvas.fitView}>
+            <MenubarItem onClick={() => triggerEvent("fit-view")}>
               <ScanEye />
               Fit View
             </MenubarItem>
