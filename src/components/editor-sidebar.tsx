@@ -15,8 +15,6 @@ import {
 } from "lucide-react";
 import { motion, type Transition, type Variants } from "motion/react";
 
-import { useHotkeys } from "react-hotkeys-hook";
-
 interface Props {
   className?: ClassValue;
 }
@@ -38,14 +36,12 @@ const transition: Transition = {
 };
 
 export default function EditorSidebar({ className }: Props) {
-  const config = useEditorConfig();
-
-  useHotkeys("ctrl+b", () => config.sidebarOpen.setValue((val) => !val));
+  const { sidebarOpen } = useEditorConfig();
 
   return (
     <motion.aside
       variants={sidebarVariants}
-      animate={config.sidebarOpen.value ? "open" : "closed"}
+      animate={sidebarOpen.value ? "open" : "closed"}
       transition={transition}
       initial={false}
       className={cn(className)}
@@ -54,7 +50,7 @@ export default function EditorSidebar({ className }: Props) {
 
       <motion.div
         variants={innerSidebarVariants}
-        animate={config.sidebarOpen.value ? "open" : "closed"}
+        animate={sidebarOpen.value ? "open" : "closed"}
         transition={transition}
         initial={false}
         className="p-5 border-l size-full flex items-center justify-center bg-neutral-50"
@@ -69,7 +65,7 @@ export default function EditorSidebar({ className }: Props) {
 }
 
 function Toolbar() {
-  const config = useEditorConfig();
+  const { sidebarOpen } = useEditorConfig();
   const { zoom } = useViewport();
 
   return (
@@ -108,7 +104,7 @@ function Toolbar() {
         onClick={() => triggerEvent("toggle-sidebar")}
         className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
       >
-        {config.sidebarOpen.value ? (
+        {sidebarOpen.value ? (
           <PanelRightCloseIcon className="size-4" />
         ) : (
           <PanelRightIcon className="size-4" />

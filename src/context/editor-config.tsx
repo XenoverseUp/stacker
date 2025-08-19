@@ -12,10 +12,18 @@ import { useLocalStorage } from "@uidotdev/usehooks";
 import { useEventListener } from "@/hooks/useCustomEvent";
 
 import { useReactFlow } from "@xyflow/react";
+import { useHotkeys } from "react-hotkeys-hook";
+
+export enum EditorTool {
+  Pointer,
+  Move,
+  Text,
+}
 
 const defaults = {
   title: "New Stack",
   sidebarOpen: true,
+  editorTool: EditorTool.Pointer,
 };
 
 type Defaults = typeof defaults;
@@ -31,17 +39,18 @@ const EditorContext = createContext<Context | undefined>(undefined);
 
 export function EditorConfigProvider({
   children,
-  ...passedDefaults
 }: { children: ReactNode } & Partial<Defaults>) {
-  const [title, setTitle] = useState(passedDefaults.title ?? defaults.title);
+  const [title, setTitle] = useState(defaults.title);
   const [sidebarOpen, setSidebarOpen] = useLocalStorage(
     "stacker-sidebar",
-    passedDefaults.sidebarOpen ?? defaults.sidebarOpen,
+    defaults.sidebarOpen,
   );
+  const [editorTool, setEditorTool] = useState<EditorTool>(defaults.editorTool);
 
   const contextValue = {
     title: { value: title, setValue: setTitle },
     sidebarOpen: { value: sidebarOpen, setValue: setSidebarOpen },
+    editorTool: { value: editorTool, setValue: setEditorTool },
   } as Context;
 
   const flow = useReactFlow();
@@ -77,6 +86,12 @@ export function EditorConfigProvider({
   useEventListener("zoom-in", zoomIn);
   useEventListener("zoom-out", zoomOut);
   useEventListener("fit-view", fitView);
+  useEventListener("set-editor-tool", setEditorTool);
+
+  useHotkeys("ctrl+b", toggleSidebar);
+  useHotkeys("v", () => setEditorTool(EditorTool.Pointer));
+  useHotkeys("h", () => setEditorTool(EditorTool.Move));
+  useHotkeys("t", () => setEditorTool(EditorTool.Text));
 
   return (
     <EditorContext.Provider value={contextValue}>

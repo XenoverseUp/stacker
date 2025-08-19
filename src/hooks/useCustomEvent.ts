@@ -1,3 +1,4 @@
+import type { EditorTool } from "@/context/editor-config";
 import { useEffect } from "react";
 
 export interface CustomEvents {
@@ -7,6 +8,7 @@ export interface CustomEvents {
   "zoom-in": undefined;
   "zoom-out": undefined;
   "fit-view": undefined;
+  "set-editor-tool": EditorTool;
   undo: undefined;
   redo: undefined;
 }

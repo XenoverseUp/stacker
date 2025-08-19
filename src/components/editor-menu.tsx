@@ -28,9 +28,14 @@ import {
   BrushCleaningIcon,
   Undo2Icon,
   Redo2Icon,
+  PenToolIcon,
+  MousePointer2Icon,
+  HandIcon,
+  TypeIcon,
 } from "lucide-react";
 import { DiscordIcon, GithubIcon, XIcon } from "./ui/icons";
 import { triggerEvent } from "@/hooks/useCustomEvent";
+import { EditorTool } from "@/context/editor-config";
 
 interface Props {
   className?: ClassValue;
@@ -103,6 +108,40 @@ export default function EditorMenu({ className }: Props) {
               Clear All
             </MenubarItem>
             <MenubarSeparator />
+            <MenubarSub>
+              <MenubarSubTrigger>
+                <PenToolIcon />
+                Tool
+              </MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarLabel>Tools</MenubarLabel>
+                <MenubarItem
+                  onClick={() =>
+                    triggerEvent("set-editor-tool", EditorTool.Pointer)
+                  }
+                >
+                  <MousePointer2Icon />
+                  Pointer
+                  <MenubarShortcut>V</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem
+                  onClick={() =>
+                    triggerEvent("set-editor-tool", EditorTool.Move)
+                  }
+                >
+                  <HandIcon />
+                  Move <MenubarShortcut>H</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem
+                  onClick={() =>
+                    triggerEvent("set-editor-tool", EditorTool.Text)
+                  }
+                >
+                  <TypeIcon />
+                  Text <MenubarShortcut>T</MenubarShortcut>
+                </MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
             <MenubarItem onClick={() => triggerEvent("undo")}>
               <Undo2Icon />
               Undo

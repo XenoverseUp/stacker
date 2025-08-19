@@ -71,3 +71,22 @@ export function DiscordIcon({ ...props }: SVGProps) {
     </svg>
   );
 }
+
+export function PointerIcon({ ...props }: SVGProps) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+      version="1.1"
+      x="0px"
+      y="0px"
+      viewBox="0 0 512 512"
+      xmlSpace="preserve"
+    >
+      <g>
+        <path d="M106.66,8.16c-25.2-19.61-61.93-1.64-61.93,30.29v435.11c0,36.38,45.91,52.34,68.47,23.8l107.21-135.59   c8.01-10.13,20.2-16.03,33.11-16.03h175.29c36.54,0,52.4-46.23,23.56-68.66L106.66,8.16z" />
+      </g>
+    </svg>
+  );
+}
