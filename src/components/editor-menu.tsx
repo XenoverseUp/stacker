@@ -29,13 +29,10 @@ import {
   Undo2Icon,
   Redo2Icon,
   PenToolIcon,
-  MousePointer2Icon,
-  HandIcon,
-  TypeIcon,
 } from "lucide-react";
 import { DiscordIcon, GithubIcon, XIcon } from "./ui/icons";
 import { triggerEvent } from "@/hooks/useCustomEvent";
-import { EditorTool } from "@/context/editor-config";
+import { editorTools } from "./editor-toolbar";
 
 interface Props {
   className?: ClassValue;
@@ -115,31 +112,16 @@ export default function EditorMenu({ className }: Props) {
               </MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarLabel>Tools</MenubarLabel>
-                <MenubarItem
-                  onClick={() =>
-                    triggerEvent("set-editor-tool", EditorTool.Pointer)
-                  }
-                >
-                  <MousePointer2Icon />
-                  Pointer
-                  <MenubarShortcut>V</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem
-                  onClick={() =>
-                    triggerEvent("set-editor-tool", EditorTool.Move)
-                  }
-                >
-                  <HandIcon />
-                  Move <MenubarShortcut>H</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem
-                  onClick={() =>
-                    triggerEvent("set-editor-tool", EditorTool.Text)
-                  }
-                >
-                  <TypeIcon />
-                  Text <MenubarShortcut>T</MenubarShortcut>
-                </MenubarItem>
+                {editorTools.map(({ id, label, shortcut, Icon }) => (
+                  <MenubarItem
+                    key={`item-${id}`}
+                    onClick={() => triggerEvent("set-editor-tool", id)}
+                  >
+                    <Icon />
+                    {label}
+                    <MenubarShortcut>{shortcut.toUpperCase()}</MenubarShortcut>
+                  </MenubarItem>
+                ))}
               </MenubarSubContent>
             </MenubarSub>
             <MenubarItem onClick={() => triggerEvent("undo")}>
@@ -172,7 +154,7 @@ export default function EditorMenu({ className }: Props) {
             </MenubarItem>
             <MenubarSeparator />
             <MenubarItem onClick={() => triggerEvent("toggle-sidebar")}>
-              Toggle Right Panel <MenubarShortcut>⌘B</MenubarShortcut>
+              Toggle Sidebar <MenubarShortcut>⌘B</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               Command Palette <MenubarShortcut>⌘K</MenubarShortcut>

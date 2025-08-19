@@ -18,6 +18,7 @@ export enum EditorTool {
   Pointer,
   Move,
   Text,
+  Slice,
 }
 
 const defaults = {
@@ -92,6 +93,7 @@ export function EditorConfigProvider({
   useHotkeys("v", () => setEditorTool(EditorTool.Pointer));
   useHotkeys("h", () => setEditorTool(EditorTool.Move));
   useHotkeys("t", () => setEditorTool(EditorTool.Text));
+  useHotkeys("s", () => setEditorTool(EditorTool.Slice));
 
   return (
     <EditorContext.Provider value={contextValue}>

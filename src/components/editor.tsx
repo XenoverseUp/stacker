@@ -11,6 +11,8 @@ import {
   type OnNodesChange,
   type OnEdgesChange,
   type Node,
+  addEdge,
+  type OnConnect,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
@@ -24,19 +26,33 @@ interface Props {
   className?: ClassValue;
 }
 
-export default function Editor({ className }: Props) {
-  const config = useEditorConfig();
+const initialNodes = [
+  { id: "n1", position: { x: 0, y: 0 }, data: { label: "Node 1" } },
+  { id: "n2", position: { x: 0, y: 100 }, data: { label: "Node 2" } },
+];
+const initialEdges: Edge[] = [
+  { id: "n1-n2", source: "n1", target: "n2", animated: true },
+];
 
-  const [nodes, setNodes] = useState<Node[]>([]);
-  const [edges, setEdges] = useState<Edge[]>([]);
+export default function Editor({ className }: Props) {
+  const { sidebarOpen } = useEditorConfig();
+
+  const [nodes, setNodes] = useState<Node[]>(initialNodes);
+  const [edges, setEdges] = useState<Edge[]>(initialEdges);
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    [setNodes],
+    (changes) =>
+      setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
+    [],
   );
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setEdges((eds) => applyEdgeChanges(changes, eds)),
-    [setEdges],
+    (changes) =>
+      setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
+    [],
+  );
+  const onConnect: OnConnect = useCallback(
+    (params) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
+    [],
   );
 
   return (
@@ -56,10 +72,9 @@ export default function Editor({ className }: Props) {
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
+        onConnect={onConnect}
         fitViewOptions={{
-          padding: {
-            right: config.sidebarOpen.value ? 320 : 0,
-          },
+          padding: { right: sidebarOpen.value ? 320 : 0 },
           interpolate: "smooth",
         }}
       >

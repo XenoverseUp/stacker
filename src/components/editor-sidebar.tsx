@@ -14,6 +14,7 @@ import {
   ScanEyeIcon,
 } from "lucide-react";
 import { motion, type Transition, type Variants } from "motion/react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 interface Props {
   className?: ClassValue;
@@ -92,24 +93,35 @@ function Toolbar() {
       </div>
 
       {/* Fit View */}
-      <button
-        onClick={() => triggerEvent("fit-view")}
-        className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
-      >
-        <ScanEyeIcon className="size-4" />
-      </button>
+
+      <Tooltip delayDuration={700}>
+        <TooltipTrigger>
+          <button
+            onClick={() => triggerEvent("fit-view")}
+            className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
+          >
+            <ScanEyeIcon className="size-4" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Fit View</TooltipContent>
+      </Tooltip>
 
       {/* Sidebar Toggle */}
-      <button
-        onClick={() => triggerEvent("toggle-sidebar")}
-        className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
-      >
-        {sidebarOpen.value ? (
-          <PanelRightCloseIcon className="size-4" />
-        ) : (
-          <PanelRightIcon className="size-4" />
-        )}
-      </button>
+      <Tooltip delayDuration={700}>
+        <TooltipTrigger>
+          <button
+            onClick={() => triggerEvent("toggle-sidebar")}
+            className="p-2 bg-white border hover:bg-neutral-50 text-indigo-500 active:bg-neutral-100 active:scale-95 transition-all rounded-lg shadow-lg"
+          >
+            {sidebarOpen.value ? (
+              <PanelRightCloseIcon className="size-4" />
+            ) : (
+              <PanelRightIcon className="size-4" />
+            )}
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Toggle Sidebar</TooltipContent>
+      </Tooltip>
     </div>
   );
 }
