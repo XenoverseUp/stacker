@@ -15,10 +15,10 @@ import { useReactFlow } from "@xyflow/react";
 import { useHotkeys } from "react-hotkeys-hook";
 
 export enum EditorTool {
-  Pointer,
-  Move,
-  Text,
-  Slice,
+  Pointer = 0,
+  Move = 1,
+  Text = 2,
+  Slice = 3,
 }
 
 const defaults = {
@@ -58,16 +58,16 @@ export function EditorConfigProvider({
 
   const toggleSidebar = useCallback(() => {
     setSidebarOpen((val) => !val);
-  }, [sidebarOpen]);
+  }, [setSidebarOpen]);
 
   const zoomOut = useCallback(
     () => flow.zoomOut({ duration: 200, interpolate: "linear" }),
-    [],
+    [flow],
   );
 
   const zoomIn = useCallback(
     () => flow.zoomIn({ duration: 200, interpolate: "linear" }),
-    [],
+    [flow],
   );
 
   const fitView = useCallback(
@@ -80,7 +80,7 @@ export function EditorConfigProvider({
           right: sidebarOpen ? 320 : 0,
         },
       }),
-    [],
+    [flow, sidebarOpen],
   );
 
   useEventListener("toggle-sidebar", toggleSidebar);

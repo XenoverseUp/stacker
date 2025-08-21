@@ -2,11 +2,9 @@ import { cn } from "@/lib/utils";
 import type { ClassValue } from "clsx";
 
 import {
-  CodesandboxIcon,
   ContainerIcon,
   HandIcon,
   MousePointer2Icon,
-  ShapesIcon,
   SliceIcon,
   SparklesIcon,
   TypeIcon,
@@ -65,7 +63,7 @@ export default function EditorToolbar({ className }: Props) {
       <div className="flex items-center gap-1.5">
         <Tooltip>
           <TooltipTrigger>
-            <button className="aspect-[5/4] transition hover:bg-indigo-100/75 active:bg-indigo-100 active:scale-95 bg-indigo-100/50 h-12 rounded-full text-indigo-500 border-indigo-300 border shadow-lg flex items-center flex-col justify-center gap-1">
+            <button className="aspect-[5/4] transition-all hover:bg-[#E8EDFF] active:bg-indigo-100 active:scale-95 bg-[#F0F2FF] h-12 rounded-full text-indigo-500 border-indigo-300 border shadow-lg flex items-center flex-col justify-center gap-1 border-b-4 active:border-b active:shadow-md">
               <SparklesIcon className="size-5" />
             </button>
           </TooltipTrigger>
@@ -75,7 +73,7 @@ export default function EditorToolbar({ className }: Props) {
         </Tooltip>
         <Tooltip>
           <TooltipTrigger>
-            <button className="aspect-[5/4] transition hover:bg-indigo-100/75 active:bg-indigo-100 active:scale-95 bg-indigo-100/50 h-12 rounded-full text-indigo-500 border-indigo-300 border shadow-lg flex items-center flex-col justify-center gap-1">
+            <button className="aspect-[5/4] transition-all hover:bg-[#E8EDFF] active:bg-indigo-100 active:scale-95 bg-[#F0F2FF] h-12 rounded-full text-indigo-500 border-indigo-300 border shadow-lg flex items-center flex-col justify-center gap-1 border-b-4 active:border-b active:shadow-md">
               <ContainerIcon className="size-5" />
             </button>
           </TooltipTrigger>
